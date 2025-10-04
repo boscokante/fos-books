@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fos-books"
+version = "0.1.0"
+description = "FOS ChatBooks (accounting) CLI and logic"
+authors = [{name = "HiiiWAV"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fos-core>=0.1.0",
+  "typer>=0.12.3",
+  "beancount>=2.3.6",
+  "fava>=1.27",
+  "pyyaml>=6.0.1",
+]
+
+[project.scripts]
+fos = "fos.books.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
