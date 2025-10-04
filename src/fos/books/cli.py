@@ -21,8 +21,14 @@ def cmd_fava(config: Path = typer.Option("config/fava.yaml", help="Fava config f
 @books.command("import-bofa")
 def cmd_import_bofa(config: Path = typer.Option("config/importers.yaml", help="Importers config"),
                     in_dir: Path = typer.Option("bank_statements/converted/bofa", "--in", help="Input directory")):
-    from .importers.bofa import run as run_bofa
+    from .importers.es_bofa import run as run_bofa
     run_bofa(config, in_dir)
+
+@books.command("import-golden1")
+def cmd_import_golden1(config: Path = typer.Option("config/importers.yaml", help="Importers config"),
+                       in_dir: Path = typer.Option("bank_statements/converted/golden1", "--in", help="Input directory")):
+    from .importers.es_golden1 import run as run_g1
+    run_g1(config, in_dir)
 
 @books.command("import-brex")
 def cmd_import_brex(config: Path = typer.Option("config/importers.yaml", help="Importers config"),
@@ -47,3 +53,19 @@ def cmd_reconcile(month: str = typer.Option(..., help="YYYY-MM"),
 def cmd_validate(ledger: Path = typer.Option("beancount/main.beancount", help="Ledger file")):
     from .validate import run as run_val
     run_val(ledger)
+
+@books.command("import-bofa-pdf")
+def cmd_import_bofa_pdf(
+    config: Path = typer.Option("config/importers.yaml"),
+    in_dir: Path = typer.Option("bank_statements/pdf/bofa", "--in"),
+):
+    from .importers.pdf_bofa import run as run_bofa_pdf
+    run_bofa_pdf(config, in_dir)
+
+@books.command("import-golden1-pdf")
+def cmd_import_golden1_pdf(
+    config: Path = typer.Option("config/importers.yaml"),
+    in_dir: Path = typer.Option("bank_statements/pdf/golden1", "--in"),
+):
+    from .importers.pdf_golden1 import run as run_g1_pdf
+    run_g1_pdf(config, in_dir)

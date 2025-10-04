@@ -1,0 +1,2 @@
+[console_scripts]
+fos = fos.books.cli:app
